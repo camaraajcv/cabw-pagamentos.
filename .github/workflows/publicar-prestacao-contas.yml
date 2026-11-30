@@ -1,0 +1,43 @@
+name: CABW - Publicar prestacao de contas
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'loa-2026/**'
+      - '.github/workflows/publicar-prestacao-contas.yml'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: cabw-pages-prestacao-contas
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar arquivos da branch principal
+        uses: actions/checkout@v4
+
+      - name: Montar site
+        run: bash scripts/montar-pages.sh
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site-publicado
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

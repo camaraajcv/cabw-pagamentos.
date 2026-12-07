@@ -8,6 +8,7 @@ import json
 import re
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 BASE=Path("loa-2026/dados.json")
@@ -28,6 +29,20 @@ def key_pay(r):
 
 def total(rows,field="paid"):
     return sum(cents(r[field]) for r in rows)
+
+def set_publication_stamp(previous, candidate):
+    def comparable(obj):
+        return {**obj, "data": {
+            key: value for key, value in obj["data"].items()
+            if key not in ("updatedAt", "publishedAt")
+        }}
+
+    if comparable(previous) != comparable(candidate):
+        candidate["data"]["publishedAt"]=datetime.now(timezone.utc).isoformat()
+    elif stamp := previous["data"].get("publishedAt"):
+        candidate["data"]["publishedAt"]=stamp
+    else:
+        candidate["data"].pop("publishedAt", None)
 
 def main():
     current=json.loads(BASE.read_text(encoding="utf-8"))
@@ -84,7 +99,7 @@ def main():
     source_modified=source_meta.get("modifiedTime")
     if not source_modified:
         raise ValueError("modifiedTime da fonte LOA ausente")
-    # O painel passa a exibir a data real da fonte no Drive, nao a data do ultimo commit.
+    # Preserva separadamente a data de modificacao da fonte no Drive.
     data["updatedAt"]=source_modified
     # Nao modificar registros de meses anteriores. A LOA usa posicoes mensais.
     for field in ("rows","rpRows"):
@@ -92,6 +107,7 @@ def main():
         updated=[r for r in data[field] if r["month"]!=month]
         if original!=updated:
             raise ValueError("Historico preservado nao coincide: "+field)
+    set_publication_stamp(current, obj)
     NOVO.write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     print("CONCILIACAO_MONETARIA_APROVADA "+json.dumps({"competencia":month,"fonte":source_modified,**audit},ensure_ascii=False))
 

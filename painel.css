@@ -97,3 +97,10 @@ th,td{padding:9px 8px}
 .ug-history-summary strong{display:block;color:var(--navy);font-size:13px;margin-top:5px}
 @media(max-width:980px){.ug-analysis-grid{grid-template-columns:1fr}.ug-exec-row{grid-template-columns:minmax(120px,1fr) minmax(120px,1.4fr) 120px}}
 @media(max-width:620px){.ug-history-summary{grid-template-columns:1fr}.ug-exec-row{grid-template-columns:1fr}.ug-exec-row .bar-value{text-align:left}}
+
+/* Atalho para a página inicial do Portal DF. */
+.portal-home{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #e0c51d;border-radius:8px;background:var(--gold,#f5d928);color:var(--navy,#081b55);text-decoration:none;font-size:12px;font-weight:800;line-height:1;white-space:nowrap;flex-shrink:0}
+.portal-home svg{display:block;flex:none}
+.portal-home:hover{background:#ffe54b;color:var(--navy,#081b55);text-decoration:none}
+.portal-home:focus-visible{outline:2px solid var(--navy,#081b55);outline-offset:3px}
+@media(max-width:460px){.portal-home{gap:6px;padding:0 10px}}

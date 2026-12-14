@@ -5,6 +5,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from mascarar_cpf_pagamentos import encode, public_projection
 
 MONTHS = ["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"]
 SOURCE = Path("pagamentos-fonte.csv")
@@ -97,7 +98,7 @@ def convert():
     if [r for r in updated["rows"] if r[0]!=month]!=preserved:
         raise ValueError("Historico anterior modificado")
     Path("validacao-pagamentos.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
-    Path("novo-dataset.json").write_text(json.dumps(updated,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    Path("novo-dataset.json").write_text(encode(public_projection(updated)),encoding="utf-8")
     print(json.dumps(report,ensure_ascii=False))
     print("SAIDA SOMENTE PARA CONFERENCIA; index.html NAO FOI ALTERADO")
 

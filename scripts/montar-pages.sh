@@ -11,3 +11,6 @@ git archive HEAD -- \
 rm -f site-publicado/loa-2026/fonte.csv \
   site-publicado/loa-2026/fonte-meta.json \
   site-publicado/loa-2026/dados-novos.json
+
+# Nenhum dos workflows pode implantar um pacote antigo com CPF completo.
+python3 scripts/mascarar_cpf_pagamentos.py verificar site-publicado

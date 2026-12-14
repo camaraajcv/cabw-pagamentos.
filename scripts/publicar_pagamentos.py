@@ -6,19 +6,21 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from mascarar_cpf_pagamentos import encode, public_projection, verify_public
 
 dataset_path=Path("novo-dataset.json")
 template_path=Path("painel-template.html")
 html_file=Path("index.html")
 
-dataset=dataset_path.read_text(encoding="utf-8")
-parsed=json.loads(dataset)
+parsed=public_projection(json.loads(dataset_path.read_text(encoding="utf-8")))
+dataset=encode(parsed)
 if not parsed.get("rows") or not parsed.get("months"):
     raise SystemExit("Dataset de pagamentos vazio ou invalido.")
 
 now = datetime.now(ZoneInfo("America/New_York"))
 date_label = now.strftime("%d/%m/%Y %H:%M")
 if sys.argv[1:] == ["--somente-conferencia"]:
+    verify_public(Path("."))
     html = html_file.read_bytes().decode("utf-8")
     current = re.search(
         r'<script id="dataset" type="application/json">(.*?)</script>', html, re.S
@@ -58,5 +60,6 @@ if "./loa-2026/style.css" not in result or "./painel.js" not in result:
 
 html_file.write_text(result,encoding="utf-8")
 Path("pagamentos-dados.json").write_text(dataset,encoding="utf-8")
+verify_public(Path("."))
 print("Painel publicado usando estrutura e CSS do LOA 2026.")
 

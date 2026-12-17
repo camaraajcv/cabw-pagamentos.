@@ -1,20 +1,96 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CABW | Divisão de Finanças</title><meta name="description" content="Prestação de contas e pagamentos LOA 2026 da CABW"><link rel="icon" href="./cabw.webp"><link rel="stylesheet" href="./style.css?v=5e4a2fc55304"><style>.october-shortcut{position:fixed;right:18px;bottom:18px;z-index:1000;background:#143967;color:#fff!important;font:600 13px Segoe UI,Arial,sans-serif;text-decoration:none;padding:13px 17px;border-radius:12px;box-shadow:0 5px 22px #142a4655}.october-shortcut:hover{background:#20528e}@media(max-width:640px){.october-shortcut{font-size:12px;right:9px;bottom:9px;padding:11px}}</style></head><body><a class="october-shortcut" style="bottom:74px;background:#966e21" href="./apresentacao-outubro-2026.html">Apresentação · Outubro/2026</a><a class="october-shortcut" href="./outubro-2026.html" aria-label="Abrir a prestação de contas de outubro de 2026">Prestação de contas · Outubro/2026</a><div id="root"></div><script src="./portal.js?v=data-publicacao-1"></script><script>
-/* Outubro: add a real month option to the existing React selector without changing prior months. */
-(function(){
-  function install(){
-    const sel=document.querySelector('select[aria-label="Mês da prestação de contas"]');
-    if(!sel||sel.dataset.octoberLink==='ready')return;
-    sel.dataset.octoberLink='ready';
-    if(!sel.querySelector('option[value="2026-10"]')){
-      const opt=document.createElement('option');opt.value='2026-10';opt.textContent='Outubro / 2026';sel.insertBefore(opt,sel.firstChild);
+<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CABW | Divisão de Finanças</title><meta name="description" content="Prestação de contas e pagamentos LOA 2026 da CABW"><link rel="icon" href="./cabw.webp"><link rel="stylesheet" href="./style.css?v=5e4a2fc55304">
+<style>
+  .month-access{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 17px}
+  .month-access a{font:600 13px/1.35 "Segoe UI",Arial,sans-serif;text-decoration:none;color:#153b6d;background:white;border:1px solid #cdd9e9;border-radius:9px;padding:11px 14px}
+  .month-access .latest{background:#143967;color:white;border-color:#143967}
+  .month-access .slides{background:#896319;color:white;border-color:#896319}
+  .month-access a:hover{box-shadow:0 3px 11px #102b551e;text-decoration:underline}
+  .month-access a:focus-visible{outline:3px solid #3473bc;outline-offset:3px}
+  @media(max-width:700px){.month-access{display:grid;grid-template-columns:1fr 1fr;gap:7px}.month-access a{padding:11px 9px;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;height:100%}}
+  @media print{.month-access{display:none}}
+</style></head>
+<body>
+<div id="root"></div>
+<template id="months">
+  <nav class="month-access" aria-label="Prestações de contas e apresentações">
+    <a class="latest" href="./novembro-2026.html">Prestação de contas · Novembro/2026</a>
+    <a class="slides" href="./apresentacao-novembro-2026.html">Apresentação · Novembro/2026</a>
+    <a href="./outubro-2026.html">Prestação de contas · Outubro/2026</a>
+    <a href="./apresentacao-outubro-2026.html">Apresentação · Outubro/2026</a>
+  </nav>
+</template>
+<noscript><a href="./novembro-2026.html">Prestação de contas de novembro de 2026</a></noscript>
+<script src="./portal.js?v=data-publicacao-1"></script>
+<script>
+(() => {
+  const root = document.getElementById('root');
+  const reports = new Map([
+    ['2026-11', ['Novembro / 2026', './novembro-2026.html']],
+    ['2026-10', ['Outubro / 2026', './outubro-2026.html']]
+  ]);
+  const selector = 'select[aria-label="Mês da prestação de contas"]';
+  let archive = location.hash.match(/^#prestacao-(2026-0[89])$/)?.[1];
+  let opening = false;
+  function install() {
+    const home = root.querySelector('.home-page');
+    const card = home?.querySelector('.home-link');
+    const menu = Array.from(root.querySelectorAll('button.nav')).find(b => b.textContent.trim() === 'Prestação de contas');
+    if (card && !home.querySelector('.month-access')) {
+      card.closest('.home-links').before(document.getElementById('months').content.cloneNode(true));
+      const caption = card.querySelector('.home-link-body em');
+      if (caption) caption.textContent = 'Novembro / 2026 · prestação disponível';
     }
-    sel.addEventListener('change',function(e){
-      if(e.target.value==='2026-10'){e.stopImmediatePropagation();window.location.assign('./outubro-2026.html');}
-    },true);
+    if (archive && menu && !opening && !root.querySelector(selector)) {
+      opening = true;
+      menu.click();
+      return;
+    }
+    const sel = root.querySelector(selector);
+    if (!sel) return;
+    const lastSelected = sel.value;
+    for (const [key, [label]] of Array.from(reports).reverse()) {
+      if (!sel.querySelector('option[value="'+key+'"]')) sel.prepend(new Option(label,key));
+    }
+    if (sel.value !== lastSelected) sel.value = lastSelected;
+    if (archive) {
+      const value = archive;
+      archive = null;
+      history.replaceState(null,'',location.pathname+location.search);
+      if (sel.value !== value && sel.querySelector('option[value="'+value+'"]')) {
+        sel.value = value;
+        sel.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+    }
   }
-  let scheduled=false;
-  const observer=new MutationObserver(()=>{if(!scheduled){scheduled=true;requestAnimationFrame(()=>{scheduled=false;install();});}});
-  observer.observe(document.getElementById('root'),{childList:true,subtree:true});
-  install();
+  root.addEventListener('click',e => {
+    const b = e.target.closest('button');
+    if (!b || archive) return;
+    if (b.matches('.home-link') && b.querySelector('strong')?.textContent.trim()==='Prestação de contas' ||
+        b.matches('.nav') && b.textContent.trim()==='Prestação de contas' && !root.querySelector(selector)) {
+      e.stopImmediatePropagation();
+      location.assign('./novembro-2026.html');
+    }
+  },true);
+  root.addEventListener('change',e => {
+    if (!e.target.matches(selector) || !reports.has(e.target.value)) return;
+    e.stopImmediatePropagation();
+    const href = reports.get(e.target.value)[1];
+    e.target.value = e.target.dataset.archiveMonth || '2026-09';
+    location.assign(href);
+  },true);
+  let pending = false;
+  function refresh() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      install();
+      const sel=root.querySelector(selector);
+      if (sel && !reports.has(sel.value)) sel.dataset.archiveMonth=sel.value;
+    });
+  }
+  new MutationObserver(refresh).observe(root,{childList:true,subtree:true});
+  refresh();
 })();
-</script></body></html>
+</script>
+</body></html>

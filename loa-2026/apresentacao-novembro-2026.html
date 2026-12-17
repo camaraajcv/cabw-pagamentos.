@@ -1,0 +1,321 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CABW | Apresentação · Novembro 2026</title><link rel="icon" href="./cabw.webp"><style>:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#172a45;background:#102b55;font-variant-numeric:tabular-nums;--navy:#102b55;--muted:#4a6485;--gold:#b88b2a}*{box-sizing:border-box}body,p,h1,h2,ol{margin:0}body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#deck,.slide{container-type:inline-size}#deck{width:min(96vw,calc((100vh - 86px)*16/9));margin:12px auto;box-shadow:0 12px 48px #07152980}.slide{width:100%;aspect-ratio:16/9;position:relative;display:none;background:#f5f7fb;padding:3.15cqw 5.2cqw 2.35cqw;flex-direction:column}.slide.active{display:flex}.slide:before{content:"";position:absolute;top:0;left:0;width:100%;height:1.1%;background:var(--navy)}.slide header,.slide footer{display:flex;justify-content:space-between;align-items:baseline;gap:1.5cqw}.slide header{font-size:1.04cqw;color:#335d90;font-weight:800;letter-spacing:.12cqw}.headline{margin-top:2.65cqw}.eyebrow{font-size:1.14cqw;letter-spacing:.13cqw;text-transform:uppercase;color:#8e681e;font-weight:750}h1{font-size:3.4cqw;letter-spacing:-.105cqw;line-height:1.14;color:var(--navy);margin-top:.6cqw}.content{flex:1;display:flex;flex-direction:column;justify-content:center;margin:1.3cqw 0 1.4cqw;min-width:0}.slide footer{border-top:1px solid #cad7e8;padding-top:.85cqw;margin-top:1.45cqw;font-size:1.02cqw;color:var(--muted)}.slide footer span:last-child{white-space:nowrap;font-weight:700;letter-spacing:.1cqw}
+.takeaway{border-radius:.6cqw;background:#e4ecf7;border-left:.38cqw solid var(--gold);font-size:1.35cqw;font-weight:600;padding:1.15cqw 1.5cqw;line-height:1.4;color:#193759}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4cqw}.cards article{background:white;border-radius:.75cqw;padding:1.55cqw 1.8cqw;border-left:.38cqw solid var(--gold);box-shadow:0 .35cqw 1.4cqw #152b4d08;display:flex;flex-direction:column;justify-content:center;min-height:11.5cqw}.cards small{font-size:1.15cqw;font-weight:700;color:#4c698b;letter-spacing:.05cqw;text-transform:uppercase}.cards strong{font-size:2.4cqw;display:block;letter-spacing:-.06cqw;margin:.65cqw 0;color:var(--navy);line-height:1.1}.cards p{font-size:1.22cqw;line-height:1.32;color:#405571}.c2 article{min-height:19cqw;padding:2.4cqw}.c2 strong{font-size:2.65cqw;margin:1.15cqw 0}.c2 p{font-size:1.42cqw;line-height:1.45}
+.scroll{overflow-x:auto;width:100%}table{border-collapse:collapse;width:100%;font-size:1.29cqw;line-height:1.28}th,td{padding:.94cqw 1.08cqw;text-align:left;border-bottom:1px solid #d3dfea;background:white}th{background:#e2eaf6;color:#2b4c76;font-size:1.12cqw}.num{white-space:nowrap;text-align:right}.total td{background:#143967;color:white;font-weight:700}td:first-child{font-weight:600}.ranking table{font-size:1.25cqw}.ranking td{padding:.85cqw 1cqw}.ranking td small{font-size:.94cqw;color:#526e90;font-weight:500;margin-left:.25cqw}.ranking td b{color:#805c1e}.mini{display:block;height:.27cqw;margin-top:.28cqw;background:#e0e8f2;border-radius:.4cqw}.mini i{display:block;height:100%;background:var(--gold);border-radius:.4cqw}.bars{display:grid;gap:1.1cqw}.pair{padding:1.05cqw 1.5cqw;background:white;border-radius:.65cqw}.metric,.chartline{display:flex;align-items:center;justify-content:space-between;gap:1cqw}.metric b{font-size:1.35cqw}.metric em{font-size:1.35cqw;font-weight:700;color:#805c1e;font-style:normal}.chartline{margin-top:.42cqw;font-size:1.22cqw}.chartline small{width:2.6cqw;font-size:1.1cqw;color:var(--muted)}.chartline>div{flex:1;background:#eef2f7;border-radius:.4cqw}.chartline i{display:block;height:.84cqw;border-radius:.4cqw;background:#a4b7cd}.chartline:last-child i{background:#204f83}.chartline strong{width:17cqw;text-align:right}
+.cover{background:#102b55;color:white}.cover:before{background:var(--gold);width:.68cqw;top:24%;bottom:20%;left:5.3cqw;height:auto}.cover header,.cover footer{color:#c6d6ec;border-color:#486589}.cover .headline{margin:13.5cqw 0 0 3.8cqw}.cover .eyebrow{color:#d9e4f2}.cover h1{font-size:5.35cqw;color:white;letter-spacing:-.16cqw;margin:1.2cqw 0}.cover h2{font-size:3cqw;color:#ebc879}.cover .content{margin:0 0 0 3.8cqw;justify-content:flex-start}.cover p{font-size:1.72cqw;color:#d6e3f6;margin-top:2cqw}.cover img{position:absolute;width:13cqw;max-height:20cqw;object-fit:contain;right:8.25cqw;top:17.5cqw}.actions{list-style:none;padding:0;counter-reset:point;display:grid;gap:1.2cqw}.actions li{background:white;border-radius:.6cqw;position:relative;padding:1.2cqw 2cqw 1.2cqw 6.5cqw}.actions li:before{counter-increment:point;content:counter(point,decimal-leading-zero);position:absolute;left:1.7cqw;color:#956d22;font-weight:800;font-size:2.1cqw}.actions b{font-size:1.5cqw}.actions p{font-size:1.25cqw;line-height:1.35;margin-top:.4cqw;color:#425e80}
+#toolbar{display:flex;gap:8px;align-items:center;justify-content:center;color:white;padding:0 6px 10px}button,#toolbar a{font:600 13px "Segoe UI",Arial,sans-serif;cursor:pointer;border:1px solid #6487b1;background:#1d4f86;border-radius:7px;color:white;padding:9px 14px;text-decoration:none}button:hover,#toolbar a:hover{background:#2e68a3}button[disabled]{opacity:.5;cursor:default}#counter{min-width:62px;text-align:center;font-size:13px}a:focus-visible,button:focus-visible{outline:3px solid #e5c487;outline-offset:2px}
+@media screen and (max-aspect-ratio:1/1),screen and (max-width:690px) and (orientation:portrait){
+body{display:block}#deck{width:100%;margin:0;padding:0 0 88px}.slide{min-height:calc(100svh - 86px);aspect-ratio:auto;padding:25px 5vw}.slide header,.slide footer{font-size:11px}.slide header{margin-top:4px}.slide footer{margin-top:16px;padding-top:10px;line-height:1.35}.eyebrow{font-size:12px}.headline{margin-top:23px}h1{font-size:clamp(24px,6vw,36px);line-height:1.13;margin-top:7px}.content{margin:21px 0;display:block;flex:1}.cards{gap:11px;grid-template-columns:1fr}.cards article,.c2 article{padding:14px 15px;border-radius:8px;border-left-width:4px}.cards small{font-size:11px}.cards strong,.c2 strong{font-size:22px;margin:6px 0}.cards p,.c2 p,.actions p{font-size:14px}.takeaway{font-size:14px;padding:13px;border-left-width:4px}.slide:before{height:6px}.cover:before{height:46%;top:30%;width:4px}.cover .headline{margin-top:39vh;margin-left:5vw}.cover h1{font-size:8vw}.cover h2{font-size:6vw}.cover p{font-size:16px}.cover img{left:9vw;right:auto;top:14vh;width:20vw;max-height:20vh}.cover .content{margin-left:5vw}.scroll table,.ranking table{font-size:13px}.scroll th,.scroll td{padding:10px 8px}.scroll th{font-size:12px}.scroll .num{min-width:85px}.scroll td:first-child{min-width:125px}.ranking td small{display:block;font-size:11px}.mini{height:3px}.pair{padding:13px}.metric b,.metric em{font-size:15px}.bars{gap:12px}.chartline,.chartline small{margin-top:6px;font-size:12px}.chartline small{width:26px}.chartline strong{width:122px}.chartline i{height:8px}.actions{gap:11px}.actions li{padding:14px 12px 14px 48px}.actions b,.actions li:before{font-size:17px}.actions p{margin-top:6px}.actions li:before{left:12px}#toolbar{position:fixed;bottom:0;width:100%;padding:8px 4px;min-height:86px;gap:5px;flex-wrap:wrap;background:#102b55;z-index:1}button,#toolbar a{font-size:12px;padding:8px 9px}#counter{min-width:48px;font-size:12px}}
+@media screen and (orientation:landscape) and (max-height:520px){#deck{margin:4px auto;width:min(98vw,calc((100vh - 45px)*16/9))}#toolbar{gap:4px;padding:0 3px 4px}button,#toolbar a{font-size:11px;padding:5px 8px}}
+@media print{@page{size:320mm 180mm;margin:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}html,body{background:white;margin:0;display:block;width:320mm}#toolbar{display:none!important}#deck{width:320mm;margin:0;box-shadow:none}.slide{display:flex!important;break-after:page;break-inside:avoid;height:179.9mm;width:320mm;aspect-ratio:auto}.slide:last-child{break-after:auto}.scroll{overflow:visible}}
+figure{margin:0}.timebars{height:24cqw;display:flex;gap:1.4%;align-items:stretch}.period{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.period i{display:block;background:#9ab0ca;border-radius:.4cqw .4cqw 0 0;width:75%}.period small{border-top:1px solid #bdcee0;text-align:center;padding-top:.75cqw;color:#3c577c;font-size:1.3cqw;width:100%}.period b{padding-bottom:.62cqw;color:#1e416c;font-size:1.75cqw}.period.selected i{background:#143967}.period.selected small{color:#143967;font-weight:800}
+@media screen and (max-aspect-ratio:1/1){.timebars{height:36vh;gap:.5%}.period small{font-size:11px}.period b{padding-bottom:8px;font-size:15px}}
+.estimate{display:grid;grid-template-columns:1.58fr 1fr;gap:1.6cqw;align-items:stretch}.curve,.mix article{background:#fff;border-radius:.8cqw;padding:1.4cqw}.trend-top{display:flex;justify-content:space-between;align-items:center;gap:1cqw;color:#173a6a;font-size:1.22cqw;padding:.25cqw .5cqw}.trend-top span{display:flex;align-items:center;gap:.5cqw;color:#805d14;font-size:1.13cqw;font-weight:600}.trend-top span:before{content:"";width:2.2cqw;border-top:.24cqw dashed #a17720}.curve svg{width:100%;height:auto;display:block;margin-top:.15cqw}.mix{display:grid;gap:1.35cqw;grid-template-rows:1fr 1fr}.mix article{border-left:.38cqw solid #b48c36;display:flex;flex-direction:column;justify-content:center;padding:1.25cqw}.mix small{font-size:1.24cqw;color:#486587;font-weight:650}.mix strong{font-size:2.36cqw;color:#143967;margin:.72cqw 0;letter-spacing:-.06cqw}.mix p{font-size:1.12cqw;color:#4a6583}.mix p b{display:block;margin-top:.18cqw;color:#243e5d}
+.projection footer button{font-size:1cqw;color:#144d89;text-decoration:underline;background:transparent;border:none;margin-left:1.3cqw;padding:0;font-weight:700}
+#math{border:none;border-radius:14px;background:#fff;color:#163451;font-size:15px;line-height:1.5;padding:0 26px 22px;max-width:min(94vw,1060px);max-height:90dvh}
+#math::backdrop{background:#0b203bc4}.memo-head{display:flex;align-items:center;justify-content:space-between;gap:16px;background:white;position:sticky;top:0;padding:18px 0 14px;border-bottom:1px solid #d6dfeb}.memo-head h2{font-size:21px}#math p,#math li{margin:12px 0}#math h3{margin:24px 0 8px;font-size:17px}#math th,#math td{padding:11px 9px;font-size:13px}#math table{font-size:14px}#math a{color:#164d87}
+@media screen and (max-aspect-ratio:1/1){.estimate{grid-template-columns:1fr;gap:12px}.trend-top,.trend-top span{font-size:12px}.curve,.mix article{padding:12px}.mix article{border-left-width:4px}.mix small,.mix p{font-size:13px}.mix strong{font-size:21px}.mix p b{display:inline}.projection footer button{font-size:13px;display:block;margin:6px 0 0}.memo-head h2{font-size:17px}#math{padding:0 14px 14px;font-size:14px}}
+@media print{#math,.projection footer button{display:none!important}}
+.risk .headline{margin-top:2cqw}.risk .eyebrow{color:#7f5a14;font-size:1.34cqw}.risk-name{font-size:1.45cqw;line-height:1.34;color:#345276;margin-bottom:1.6cqw;max-width:90%}.control{display:grid;grid-template-columns:1fr 1fr;gap:2.7cqw;align-items:stretch}.control h2{font-size:1.65cqw;color:#173a6a;margin-bottom:1cqw;line-height:1.23}.review{padding:1.45cqw 0}.review p{font-size:1.24cqw;color:#344d68;line-height:1.39;margin-top:1.04cqw}.review b{color:#153867}.example{background:white;border-top:.34cqw solid #b48c36;border-radius:.65cqw;padding:1.45cqw 1.55cqw;align-self:center}.example dl{margin:0}.example dl>div{display:flex;align-items:center;justify-content:space-between;padding:.84cqw .55cqw;border-bottom:1px solid #d7e2ee;gap:.6cqw;font-size:1.22cqw}.example dd{font-weight:700;font-size:1.42cqw;margin:0;white-space:nowrap}.example .flag{background:#fff1df;color:#864808;font-weight:700}.example .resolved{background:#e4f2ed;color:#185747;font-weight:700}
+@media screen and (max-aspect-ratio:1/1){.risk .headline{margin-top:20px}.risk .eyebrow,.risk-name{font-size:14px;max-width:100%}.control{grid-template-columns:1fr;gap:10px}.control h2{font-size:17px}.review p{font-size:14px;margin-top:10px}.example{padding:13px 10px}.example dd,.example dl>div{font-size:13px}.example dl>div{padding:10px 4px;gap:8px}.example h2{margin-bottom:9px}}
+</style></head><body><main id="deck" aria-label="Apresentação da prestação de contas de novembro de 2026">
+<section class="slide cover active" id="slide-1" aria-label="1 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>01 / 30</span></header>
+<div class="headline"><div class="eyebrow">Gestão financeira · UG 120090</div><h1>Prestação de contas</h1></div>
+<div class="content"><h2>Novembro de 2026</h2><p>Gestão Tesouro Nacional</p><img src="./cabw.webp" alt="Brasão da CABW"></div>
+
+<footer><span>Comissão Aeronáutica Brasileira em Washington</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-2" aria-label="2 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>02 / 30</span></header>
+<div class="headline"><div class="eyebrow">Visão geral</div><h1>Fechamento de novembro</h1></div>
+<div class="content"><div class="cards c4"><article><small>Disponibilidade total</small><strong>US$ 130.146.685,02</strong><p>Após o ajuste dos recursos financeiros a receber.</p></article><article><small>Compromissos totais</small><strong>US$ 124.525.984,17</strong><p>Incluem empenhos, crédito disponível e restos a pagar.</p></article><article><small>Dispêndios em USD</small><strong>US$ 28.756.216,34</strong><p>Saídas efetivas da conta em dólares.</p></article><article><small>Dispêndios em EUR</small><strong>€ 835.616,22</strong><p>Saídas efetivas da conta em euros.</p></article></div></div>
+<div class="takeaway">A disponibilidade supera os compromissos em US$ 5.620.700,85 antes da consolidação do DCF.</div>
+<footer><span>DCF, Quadro 1 e DCBS de novembro</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-3" aria-label="3 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>03 / 30</span></header>
+<div class="headline"><div class="eyebrow">Movimentação bancária</div><h1>O que mudou desde outubro?</h1></div>
+<div class="content"><div class="bars"><div class="pair"><div class="metric"><b>Dispêndios em USD</b><em>+25,9%</em></div><div class="chartline"><small>Out</small><div><i style="width:79.41%"></i></div><strong>US$ 22.834.469,33</strong></div><div class="chartline"><small>Nov</small><div><i style="width:100.00%"></i></div><strong>US$ 28.756.216,34</strong></div></div><div class="pair"><div class="metric"><b>Ingressos em USD</b><em>−40,6%</em></div><div class="chartline"><small>Out</small><div><i style="width:100.00%"></i></div><strong>US$ 24.600.529,04</strong></div><div class="chartline"><small>Nov</small><div><i style="width:59.42%"></i></div><strong>US$ 14.618.141,32</strong></div></div><div class="pair"><div class="metric"><b>Dispêndios em EUR</b><em>+371,8%</em></div><div class="chartline"><small>Out</small><div><i style="width:21.19%"></i></div><strong>€ 177.103,33</strong></div><div class="chartline"><small>Nov</small><div><i style="width:100.00%"></i></div><strong>€ 835.616,22</strong></div></div></div></div>
+<div class="takeaway">Cada par de barras compara o mesmo indicador e a mesma moeda.</div>
+<footer><span>DCBS e resumos bancários de outubro e novembro</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-4" aria-label="4 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>04 / 30</span></header>
+<div class="headline"><div class="eyebrow">DCF · Quadro 1</div><h1>Disponibilidade financeira da UG</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Saldo bancário contábil</td><td class="num">134.653.493,71</td></tr><tr><td class="">Valores em trânsito</td><td class="num">431.518,03</td></tr><tr><td class="">Disponibilidade na UG</td><td class="num">135.085.011,74</td></tr><tr><td class="">Limite a receber para restos a pagar</td><td class="num">−931.104,68</td></tr><tr><td class="">Limite a receber para o exercício</td><td class="num">−4.007.222,04</td></tr><tr class="total"><td class="">Disponibilidade financeira total</td><td class="num">130.146.685,02</td></tr></tbody></table></div></div>
+<div class="takeaway">Os dois limites a receber reduzem a disponibilidade em US$ 4.938.326,72.</div>
+<footer><span>PCASP 15 · Quadro 1</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-5" aria-label="5 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>05 / 30</span></header>
+<div class="headline"><div class="eyebrow">DCF · Quadros 1, 2 e 3</div><h1>Como se chega ao resultado do DCF?</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Diferença entre disponibilidade e compromissos</td><td class="num">+5.620.700,85</td></tr><tr><td class="">Multas administrativas</td><td class="num">−5.225,00</td></tr><tr><td class="">Variação cambial</td><td class="num">−305.228,60</td></tr><tr><td class="">Disponibilidade por destinação no mês 000/2026</td><td class="num">−6.854.415,72</td></tr><tr class="total"><td class="">Resultado consolidado</td><td class="num">−1.544.168,47</td></tr></tbody></table></div></div>
+<div class="takeaway">O resultado reflete a repatriação de recursos diferidos, conforme a nota explicativa do DCF.</div>
+<footer><span>Memória de consolidação do DCF</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-6" aria-label="6 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>06 / 30</span></header>
+<div class="headline"><div class="eyebrow">Repatriação de recursos</div><h1>Duas parcelas explicam o resultado</h1></div>
+<div class="content"><div class="cards c2"><article><small>Primeira parcela</small><strong>US$ 650.000,00</strong><p>Repatriação de recursos diferidos no exterior.</p></article><article><small>Segunda parcela</small><strong>US$ 894.168,47</strong><p>O total das duas parcelas é de US$ 1.544.168,47.</p></article></div></div>
+<div class="takeaway">O DCF prevê a regularização após o encerramento do exercício. A posição de novembro ainda registra o efeito da repatriação.</div>
+<footer><span>DCF · Nota explicativa e RFMDF, conta 351220200</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-7" aria-label="7 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>07 / 30</span></header>
+<div class="headline"><div class="eyebrow">Movimentos bancários</div><h1>Posição das quatro moedas</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Indicador"><table class=""><thead><tr><th scope="col" class="">Indicador</th><th scope="col" class="num">USD</th><th scope="col" class="num">EUR</th><th scope="col" class="num">GBP</th><th scope="col" class="num">CAD</th></tr></thead><tbody><tr><td class="">Conta corrente inicial</td><td class="num">83.339,88</td><td class="num">611.248,84</td><td class="num">12.502,65</td><td class="num">1.906,86</td></tr><tr><td class="">Ingressos</td><td class="num">14.618.141,32</td><td class="num">228.425,12</td><td class="num">0,00</td><td class="num">0,00</td></tr><tr><td class="">Dispêndios</td><td class="num">28.756.216,34</td><td class="num">835.616,22</td><td class="num">0,00</td><td class="num">0,00</td></tr><tr><td class="">Conta corrente final</td><td class="num">80.000,00</td><td class="num">906.700,23</td><td class="num">12.502,65</td><td class="num">1.906,86</td></tr><tr><td class="">Aplicações no fim do mês</td><td class="num">132.814.716,86</td><td class="num">600.000,00</td><td class="num">0,00</td><td class="num">0,00</td></tr><tr class="total"><td class="">Saldo ajustado para o SIAFI</td><td class="num">132.894.716,86</td><td class="num">1.506.700,22</td><td class="num">12.502,65</td><td class="num">1.906,86</td></tr></tbody></table></div></div>
+<div class="takeaway">Os saldos ajustados conferem com o SIAFI nas quatro moedas. O DCBS em EUR deduz € 0,01.</div>
+<footer><span>DCBS e resumos bancários por moeda</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-8" aria-label="8 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>08 / 30</span></header>
+<div class="headline"><div class="eyebrow">Aplicações financeiras</div><h1>Carteira em dólares no fechamento</h1></div>
+<div class="content"><div class="cards c4"><article><small>Depósitos a prazo</small><strong>US$ 115.000.000,00</strong><p>23 contratos de US$ 5 milhões.</p></article><article><small>Overnight</small><strong>US$ 17.814.716,86</strong><p>Posição aplicada até o dia 30/11.</p></article><article><small>Carteira total</small><strong>US$ 132.814.716,86</strong><p>Soma das duas modalidades em USD.</p></article><article><small>Conta corrente</small><strong>US$ 80.000,00</strong><p>Saldo disponível fora das aplicações.</p></article></div></div>
+<div class="takeaway">A conta corrente e as aplicações somaram US$ 132.894.716,86 em 30/11.</div>
+<footer><span>Resenha em USD e DCBS</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-9" aria-label="9 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>09 / 30</span></header>
+<div class="headline"><div class="eyebrow">Aplicações financeiras</div><h1>Rendimentos registrados no mês</h1></div>
+<div class="content"><div class="cards c4"><article><small>Depósitos a prazo em USD</small><strong>US$ 360.945,84</strong><p>Quatro vencimentos com resgate de US$ 20 milhões em principal.</p></article><article><small>Overnight em USD</small><strong>US$ 9.123,00</strong><p>19 resgates, incluindo US$ 674,83 de juros em 02/11.</p></article><article><small>Rendimentos em USD</small><strong>US$ 370.068,84</strong><p>Total registrado no SISCAB e no SIAFI.</p></article><article><small>Rendimentos em EUR</small><strong>€ 2.642,49</strong><p>Quatro operações de € 500 mil venceram no mês.</p></article></div></div>
+<div class="takeaway">A resenha em EUR imprime € 2.642,50. A soma das parcelas e os registros bancários confirmam € 2.642,49.</div>
+<footer><span>RFMDF, resenhas e resumos de extrato</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-10" aria-label="10 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>10 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · RFMDF</div><h1>SIAFI e SISCAB no fechamento</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Saldo financeiro no SIAFI</td><td class="num">136.934.408,33</td></tr><tr><td class="">Contrapartida do SISCAB</td><td class="num">136.641.929,27</td></tr><tr class="total"><td class="">Diferença consolidada em 30/11</td><td class="num">292.479,06</td></tr></tbody></table></div></div>
+<div class="takeaway">A diferença passou de US$ 182.132,70 em outubro para US$ 292.479,06 em novembro, um aumento de US$ 110.346,36.</div>
+<footer><span>RFMDF · Aba RMDF, linhas 12, 36 e 46</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-11" aria-label="11 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>11 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · K46</div><h1>Composição dos US$ 292.479,06</h1></div>
+<div class="content"><div class="cards c4"><article><small>Ajuste patrimonial</small><strong>+US$ 305.228,61</strong><p>Variação cambial registrada na conta 343910200.</p></article><article><small>Quatro empenhos</small><strong>−US$ 12.749,54</strong><p>Diferença líquida dos saldos do SIAFI e do SISCAB.</p></article><article><small>Residual</small><strong>−US$ 0,01</strong><p>A origem ainda depende de confirmação no razão.</p></article><article><small>Diferencial consolidado</small><strong>US$ 292.479,06</strong><p>Saldo financeiro do SIAFI menos contrapartida do SISCAB.</p></article></div></div>
+<div class="takeaway">A diferença está composta. Os registros divergentes ainda exigem conferência.</div>
+<footer><span>RFMDF · Memória e aba nov26</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-12" aria-label="12 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>12 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · Empenhos</div><h1>Quatro notas têm saldos diferentes</h1></div>
+<div class="content"><div class="cards c4"><article><small>2026NE000298</small><strong>+US$ 543,00</strong><p>O SIAFI registrou a devolução. A PO continua sem recomposição no SISCAB.</p></article><article><small>2026NE000380</small><strong>+US$ 745,21</strong><p>Há saldo no SIAFI sem PO ativa correspondente. O vínculo com a NE000846 depende de confirmação.</p></article><article><small>2026NE000846</small><strong>−US$ 745,21</strong><p>A anulação parcial pela RO001457, em 02/10, não reduziu o saldo da PO no SISCAB.</p></article><article><small>2026NE001735</small><strong>−US$ 13.292,54</strong><p>A PO 26T001735 consta do SISCAB. Conferir emissão, número e data da NE nas consultas do Tesouro.</p></article></div></div>
+<div class="takeaway">Os dois valores de US$ 745,21 se compensam aritmeticamente. A relação entre as notas ainda precisa ser confirmada.</div>
+<footer><span>RFMDF · Aba nov26</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-13" aria-label="13 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>13 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · Conta em dólares</div><h1>Banco menos SISCAB em 30/11</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Diferença acumulada até 31/10</td><td class="num">+77.419,11</td></tr><tr><td class="">Débito da NS007659 no SISCAB</td><td class="num">+51.761,75</td></tr><tr><td class="">LM Aerospace · Devolução, tarifa e novo pagamento</td><td class="num">−835,88</td></tr><tr><td class="">Compra de euros em 23/11</td><td class="num">+0,01</td></tr><tr class="total"><td class="">Diferença em dólares em 30/11</td><td class="num">+128.344,99</td></tr></tbody></table></div></div>
+<div class="takeaway">A diferença cresceu US$ 50.925,88 em novembro. O saldo anterior de US$ 77.419,11 completa o total de US$ 128.344,99.</div>
+<footer><span>RFMDF · Bancos, linhas 23 a 32</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-14" aria-label="14 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>14 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · NS007659</div><h1>O débito de US$ 51.761,75 no SISCAB</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Registro"><table class=""><thead><tr><th scope="col" class="">Registro</th><th scope="col" class="num">Crédito (USD)</th><th scope="col" class="num">Débito (USD)</th><th scope="col" class="num">Líquido (USD)</th></tr></thead><tbody><tr><td class="">Banco do Brasil · 09/11</td><td class="num">51.761,75</td><td class="num">—</td><td class="num">51.761,75</td></tr><tr><td class="">SIAFI · NS013918 / TF060256</td><td class="num">51.761,75</td><td class="num">—</td><td class="num">51.761,75</td></tr><tr class="total"><td class="">SISCAB · NS007659 em 12/11</td><td class="num">51.761,75</td><td class="num">51.761,75</td><td class="num">0,00</td></tr></tbody></table></div></div>
+<div class="takeaway">O débito anulou o crédito no SISCAB. Como não há saída correspondente no banco, o efeito em Banco menos SISCAB é de +US$ 51.761,75.</div>
+<footer><span>Controle de valores em trânsito e RFMDF · Cotejo BB</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-15" aria-label="15 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>15 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · LM Aerospace</div><h1>Devolução, tarifa e novo pagamento</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Operação"><table class=""><thead><tr><th scope="col" class="">Operação</th><th scope="col" class="num">Banco (USD)</th><th scope="col" class="num">SISCAB (USD)</th><th scope="col" class="num">SIAFI (USD)</th></tr></thead><tbody><tr><td class="">Pagamento e reenvio</td><td class="num">−1.761,76</td><td class="num">−880,88</td><td class="num">−880,88</td></tr><tr><td class="">Retorno líquido</td><td class="num">+835,88</td><td class="num">+835,88</td><td class="num">—</td></tr><tr><td class="">Tarifa em lançamento separado</td><td class="num">—</td><td class="num">−45,00</td><td class="num">−45,00</td></tr><tr class="total"><td class="">Efeito líquido</td><td class="num">−925,88</td><td class="num">−90,00</td><td class="num">−925,88</td></tr></tbody></table></div></div>
+<div class="takeaway">O banco reteve US$ 45,00 na devolução. O novo pagamento ocorreu em 16/11. Resta localizar a contrapartida de US$ 835,88 no SISCAB.</div>
+<footer><span>RFMDF · Bancos, linhas 48 a 55</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-16" aria-label="16 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>16 / 30</span></header>
+<div class="headline"><div class="eyebrow">Conciliação · Leitura dos saldos</div><h1>Como os três saldos se relacionam?</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Linha 43 · Banco menos SISCAB na conta USD</td><td class="num">128.344,99</td></tr><tr><td class="">Equivalência em dólar da conta em EUR</td><td class="num">−9,02</td></tr><tr><td class="">K45 · Diferencial bancário consolidado</td><td class="num">128.335,97</td></tr><tr><td class="">K44 · Diferença entre disponibilidade e saldo bancário no SISCAB</td><td class="num">164.143,09</td></tr><tr class="total"><td class="">K46 · Diferencial consolidado do RFMDF</td><td class="num">292.479,06</td></tr></tbody></table></div></div>
+<div class="takeaway">K44 e K45 somam US$ 292.479,06. Os US$ 128.344,99 da linha 43 já estão considerados nesse cálculo.</div>
+<footer><span>RFMDF · Aba RMDF, linhas 43 a 46</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-17" aria-label="17 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>17 / 30</span></header>
+<div class="headline"><div class="eyebrow">Valores em trânsito</div><h1>A NS001169 teve crédito bancário em dezembro</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">Saldo em 31/10</td><td class="num">1.544.168,47</td></tr><tr><td class="">Movimento a débito em novembro</td><td class="num">15.039.846,69</td></tr><tr><td class="">Movimento a crédito em novembro</td><td class="num">−16.152.497,13</td></tr><tr class="total"><td class="">Saldo devedor em 30/11</td><td class="num">431.518,03</td></tr></tbody></table></div></div>
+<div class="takeaway">O SIAFI registrou US$ 431.518,03 em 30/11. O crédito bancário no mês seguinte explica o saldo em trânsito.</div>
+<footer><span>CONRAZÃO · Conta 113810606 e controle de recebimentos</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-18" aria-label="18 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>18 / 30</span></header>
+<div class="headline"><div class="eyebrow">Valores em trânsito</div><h1>Conferência dos recebimentos</h1></div>
+<div class="content"><div class="cards c4"><article><small>Banco do Brasil</small><strong>US$ 14.608.328,72</strong><p>Créditos do controle de recebimentos.</p></article><article><small>Controle da CABW</small><strong>US$ 14.608.328,67</strong><p>Diferença de US$ 0,05 em relação ao banco.</p></article><article><small>33 notas do SIAFI</small><strong>US$ 14.608.328,66</strong><p>A NS013930 consta no SIAFI por US$ 0,01 a menos que no controle.</p></article><article><small>Ajuste cambial</small><strong>US$ 0,06</strong><p>NS014651, vinculada à PA066004.</p></article></div></div>
+<div class="takeaway">O centavo da NS013930 explica a diferença entre a comparação pelo controle e a comparação pelas notas.</div>
+<footer><span>Controle de recebimentos, aba SIAFI e CONRAZÃO</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-19" aria-label="19 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>19 / 30</span></header>
+<div class="headline"><div class="eyebrow">Receitas por GRU</div><h1>Reposição de suprimento de fundos</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Componente"><table class=""><thead><tr><th scope="col" class="">Componente</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">NS014008 · 13/11</td><td class="num">2,76</td></tr><tr><td class="">NS014646 · 30/11</td><td class="num">940,00</td></tr><tr class="total"><td class="">Anexo 13G · Código 18830-6</td><td class="num">942,76</td></tr></tbody></table></div></div>
+<div class="takeaway">Os dois recolhimentos totalizam US$ 942,76. O movimento líquido foi de US$ 8.035,10 em outubro de 2026 e de US$ 107.206,27 em novembro de 2025.</div>
+<footer><span>Anexo 13G e comprovantes GRN do SIAFI</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-20" aria-label="20 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>20 / 30</span></header>
+<div class="headline"><div class="eyebrow">Garantias contratuais</div><h1>Prazos que exigem acompanhamento</h1></div>
+<div class="content"><div class="cards c2"><article><small>Boeing Distribution · 10/11/2026</small><strong>US$ 1.432.432,54</strong><p>A garantia 150STB23300362 figura como vigente no controle de novembro. Confirmar se houve renovação, substituição ou baixa.</p></article><article><small>Techno-Sciences · 23/02/2027</small><strong>US$ 189.499,99</strong><p>A garantia 68182457 vence em até 90 dias da data de fechamento. Acompanhar a providência contratual.</p></article></div></div>
+<div class="takeaway">O controle reúne 17 instrumentos no total de US$ 15.542.104,49. Os outros 15 vencem após a janela de 90 dias.</div>
+<footer><span>Controle de garantias contratuais · Conta 711110200</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-21" aria-label="21 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>21 / 30</span></header>
+<div class="headline"><div class="eyebrow">Garantias contratuais</div><h1>Próximos vencimentos após fevereiro</h1></div>
+<div class="content"><div class="scroll" tabindex="0" role="region" aria-label="Empresa"><table class=""><thead><tr><th scope="col" class="">Empresa</th><th scope="col" class="num">Vencimento</th><th scope="col" class="num">Valor em USD</th></tr></thead><tbody><tr><td class="">INTEGRATED PROCUREMENT TECHNOLOGIES</td><td class="num">15/06/2027</td><td class="num">63.000,00</td></tr><tr><td class="">WORLDWIDE AIRCRAFT SERVICES, INC</td><td class="num">26/06/2027</td><td class="num">56.435,92</td></tr><tr><td class="">PORTHOS INTERNATIONAL, CORP.</td><td class="num">25/07/2027</td><td class="num">1.711,00</td></tr><tr><td class="">STANDARD AERO ATLANTIC, INC</td><td class="num">31/08/2027</td><td class="num">1.713.854,94</td></tr><tr><td class="">AERONAV, INC.</td><td class="num">30/09/2027</td><td class="num">143.767,90</td></tr></tbody></table></div></div>
+<div class="takeaway">As cinco datas vão de junho a setembro de 2027. O painel traz os 17 instrumentos por ordem de vencimento.</div>
+<footer><span>Controle de garantias de novembro</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-22" aria-label="22 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>22 / 30</span></header>
+<div class="headline"><div class="eyebrow">Indicador gerencial</div><h1>Tempo médio de pagamento</h1></div>
+<div class="content"><figure aria-label="Tempo médio de pagamento em dias, janeiro a novembro de 2026"><div class="timebars"><div class="period"><b>4</b><i style="height:56%"></i><small>Jan</small></div><div class="period"><b>5</b><i style="height:70%"></i><small>Fev</small></div><div class="period"><b>4</b><i style="height:56%"></i><small>Mar</small></div><div class="period"><b>2</b><i style="height:28%"></i><small>Abr</small></div><div class="period"><b>3</b><i style="height:42%"></i><small>Mai</small></div><div class="period"><b>2</b><i style="height:28%"></i><small>Jun</small></div><div class="period"><b>3</b><i style="height:42%"></i><small>Jul</small></div><div class="period"><b>4</b><i style="height:56%"></i><small>Ago</small></div><div class="period"><b>4</b><i style="height:56%"></i><small>Set</small></div><div class="period"><b>4</b><i style="height:56%"></i><small>Out</small></div><div class="period selected"><b>5</b><i style="height:70%"></i><small>Nov</small></div><div class="period"><b>—</b><i style="height:0%"></i><small>Dez</small></div></div></figure></div>
+<div class="takeaway">Em novembro, o prazo médio foi de 5 dias, um dia acima de outubro e da média anual informada de 4 dias. Dezembro ainda não tem resultado.</div>
+<footer><span>Indicadores gerenciais de 2026 da CABW · Dias</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-23" aria-label="23 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>23 / 30</span></header>
+<div class="headline"><div class="eyebrow">Execução da LOA e dos restos a pagar</div><h1>Pagamentos acumulados até novembro</h1></div>
+<div class="content"><div class="cards c4"><article><small>Crédito recebido</small><strong>US$ 163.569.705,91</strong><p>Orçamento do exercício de 2026.</p></article><article><small>Pagamento da LOA</small><strong>US$ 72.863.500,32</strong><p>44,5% do crédito recebido.</p></article><article><small>Restos a pagar inscritos</small><strong>US$ 98.057.004,59</strong><p>Base de comparação da execução de RP.</p></article><article><small>Restos a pagar pagos</small><strong>US$ 63.736.621,96</strong><p>65,0% do valor inscrito.</p></article></div></div>
+<div class="takeaway">O saldo de RP a pagar no portal é de US$ 33.389.346,78. O DCF registra US$ 33.389.277,95, incluindo os bloqueados. A diferença de US$ 68,83 requer conferência.</div>
+<footer><span>Portal da DF · LOA 2026 e restos a pagar acumulados até novembro · USD</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide fiscal " id="slide-24" aria-label="24 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>24 / 30</span></header>
+<div class="headline"><div class="eyebrow">LOA 2026</div><h1>UGs com mais crédito sem pagamento</h1></div>
+<div class="content"><div class="ranking"><div class="scroll" tabindex="0" role="region" aria-label="UG"><table class=""><thead><tr><th scope="col" class="">UG</th><th scope="col" class="num">Crédito recebido</th><th scope="col" class="num">Pago</th><th scope="col" class="num">Sem pagamento</th><th scope="col" class="num">% pago</th></tr></thead><tbody><tr><td class="">PAMALS <small>120026</small></td><td class="num">31.342.347,08</td><td class="num">6.989.659,18</td><td class="num"><b>24.352.687,90</b><span class="mini"><i style="width:100.00%"></i></span></td><td class="num">22,3%</td></tr><tr><td class="">PAMA-GL <small>120049</small></td><td class="num">21.195.712,12</td><td class="num">4.110.332,90</td><td class="num"><b>17.085.379,22</b><span class="mini"><i style="width:70.16%"></i></span></td><td class="num">19,4%</td></tr><tr><td class="">PAMASP <small>120068</small></td><td class="num">28.158.241,71</td><td class="num">12.401.646,35</td><td class="num"><b>15.756.595,36</b><span class="mini"><i style="width:64.70%"></i></span></td><td class="num">44,0%</td></tr><tr><td class="">DECEA <small>120036</small></td><td class="num">35.476.077,76</td><td class="num">24.757.511,49</td><td class="num"><b>10.718.566,27</b><span class="mini"><i style="width:44.01%"></i></span></td><td class="num">69,8%</td></tr><tr><td class="">PAME <small>120048</small></td><td class="num">15.900.547,45</td><td class="num">6.289.650,60</td><td class="num"><b>9.610.896,85</b><span class="mini"><i style="width:39.47%"></i></span></td><td class="num">39,6%</td></tr><tr><td class="">SDAB <small>120100</small></td><td class="num">3.120.691,18</td><td class="num">0,00</td><td class="num"><b>3.120.691,18</b><span class="mini"><i style="width:12.81%"></i></span></td><td class="num">0,0%</td></tr></tbody></table></div></div></div>
+<div class="takeaway">A UG PAMALS concentra 26,8% do total de crédito sem pagamento, com US$ 24.352.687,90. O saldo inclui crédito ainda não empenhado.</div>
+<footer><span>Portal da DF · LOA 2026 e restos a pagar acumulados até novembro · USD</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide fiscal " id="slide-25" aria-label="25 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>25 / 30</span></header>
+<div class="headline"><div class="eyebrow">LOA 2026</div><h1>Ações com mais crédito sem pagamento</h1></div>
+<div class="content"><div class="ranking"><div class="scroll" tabindex="0" role="region" aria-label="Ação"><table class=""><thead><tr><th scope="col" class="">Ação</th><th scope="col" class="num">Crédito recebido</th><th scope="col" class="num">Pago</th><th scope="col" class="num">Sem pagamento</th><th scope="col" class="num">% pago</th></tr></thead><tbody><tr><td class="">20XV</td><td class="num">96.716.425,06</td><td class="num">53.339.558,07</td><td class="num"><b>43.376.866,99</b><span class="mini"><i style="width:100.00%"></i></span></td><td class="num">55,2%</td></tr><tr><td class="">2048</td><td class="num">49.327.532,04</td><td class="num">10.643.994,10</td><td class="num"><b>38.683.537,94</b><span class="mini"><i style="width:89.18%"></i></span></td><td class="num">21,6%</td></tr><tr><td class="">212B</td><td class="num">2.005.535,27</td><td class="num">0,00</td><td class="num"><b>2.005.535,27</b><span class="mini"><i style="width:4.62%"></i></span></td><td class="num">0,0%</td></tr><tr><td class="">2868</td><td class="num">3.329.827,53</td><td class="num">1.868.219,02</td><td class="num"><b>1.461.608,51</b><span class="mini"><i style="width:3.37%"></i></span></td><td class="num">56,1%</td></tr><tr><td class="">2865</td><td class="num">1.115.155,91</td><td class="num">0,00</td><td class="num"><b>1.115.155,91</b><span class="mini"><i style="width:2.57%"></i></span></td><td class="num">0,0%</td></tr><tr><td class="">21A0</td><td class="num">1.140.029,19</td><td class="num">202.136,39</td><td class="num"><b>937.892,80</b><span class="mini"><i style="width:2.16%"></i></span></td><td class="num">17,7%</td></tr></tbody></table></div></div></div>
+<div class="takeaway">A ação 20XV concentra 47,8% do total de crédito sem pagamento, com US$ 43.376.866,99. O saldo inclui crédito ainda não empenhado.</div>
+<footer><span>Portal da DF · LOA 2026 e restos a pagar acumulados até novembro · USD</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide fiscal " id="slide-26" aria-label="26 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>26 / 30</span></header>
+<div class="headline"><div class="eyebrow">Restos a pagar</div><h1>UGs com mais RP pendentes</h1></div>
+<div class="content"><div class="ranking"><div class="scroll" tabindex="0" role="region" aria-label="UG"><table class=""><thead><tr><th scope="col" class="">UG</th><th scope="col" class="num">RP inscrito</th><th scope="col" class="num">Pago</th><th scope="col" class="num">A pagar</th><th scope="col" class="num">% pago</th></tr></thead><tbody><tr><td class="">PAMA-GL <small>120049</small></td><td class="num">23.274.979,06</td><td class="num">5.217.867,35</td><td class="num"><b>17.812.874,40</b><span class="mini"><i style="width:100.00%"></i></span></td><td class="num">22,4%</td></tr><tr><td class="">PAMASP <small>120068</small></td><td class="num">28.605.728,47</td><td class="num">21.964.553,20</td><td class="num"><b>6.516.299,45</b><span class="mini"><i style="width:36.58%"></i></span></td><td class="num">76,8%</td></tr><tr><td class="">PAMB <small>120047</small></td><td class="num">5.048.327,00</td><td class="num">91.902,30</td><td class="num"><b>4.956.441,10</b><span class="mini"><i style="width:27.83%"></i></span></td><td class="num">1,8%</td></tr><tr><td class="">PAMALS <small>120026</small></td><td class="num">21.728.443,15</td><td class="num">18.328.683,54</td><td class="num"><b>2.859.682,58</b><span class="mini"><i style="width:16.05%"></i></span></td><td class="num">84,4%</td></tr><tr><td class="">DIRMAB <small>120038</small></td><td class="num">5.730.822,63</td><td class="num">4.769.188,02</td><td class="num"><b>949.181,79</b><span class="mini"><i style="width:5.33%"></i></span></td><td class="num">83,2%</td></tr><tr><td class="">GABAER <small>120001</small></td><td class="num">322.462,98</td><td class="num">210.704,00</td><td class="num"><b>111.755,58</b><span class="mini"><i style="width:0.63%"></i></span></td><td class="num">65,3%</td></tr></tbody></table></div></div></div>
+<div class="takeaway">A UG PAMA-GL concentra 53,3% do total de RP pendentes, com US$ 17.812.874,40. Os valores pendentes excluem cancelamentos.</div>
+<footer><span>Portal da DF · LOA 2026 e restos a pagar acumulados até novembro · USD</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide fiscal " id="slide-27" aria-label="27 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>27 / 30</span></header>
+<div class="headline"><div class="eyebrow">Restos a pagar</div><h1>Ações com mais RP pendentes</h1></div>
+<div class="content"><div class="ranking"><div class="scroll" tabindex="0" role="region" aria-label="Ação"><table class=""><thead><tr><th scope="col" class="">Ação</th><th scope="col" class="num">RP inscrito</th><th scope="col" class="num">Pago</th><th scope="col" class="num">A pagar</th><th scope="col" class="num">% pago</th></tr></thead><tbody><tr><td class="">2048</td><td class="num">55.726.479,69</td><td class="num">24.384.142,84</td><td class="num"><b>30.464.424,67</b><span class="mini"><i style="width:100.00%"></i></span></td><td class="num">43,8%</td></tr><tr><td class="">20XV</td><td class="num">28.742.903,89</td><td class="num">27.603.742,46</td><td class="num"><b>1.097.075,07</b><span class="mini"><i style="width:3.60%"></i></span></td><td class="num">96,0%</td></tr><tr><td class="">20X7</td><td class="num">2.183.638,81</td><td class="num">1.227.451,42</td><td class="num"><b>946.171,10</b><span class="mini"><i style="width:3.11%"></i></span></td><td class="num">56,2%</td></tr><tr><td class="">20IH</td><td class="num">3.770.483,73</td><td class="num">3.172.017,40</td><td class="num"><b>597.869,70</b><span class="mini"><i style="width:1.96%"></i></span></td><td class="num">84,1%</td></tr><tr><td class="">21A0</td><td class="num">1.735.411,98</td><td class="num">1.613.071,12</td><td class="num"><b>121.861,80</b><span class="mini"><i style="width:0.40%"></i></span></td><td class="num">93,0%</td></tr><tr><td class="">2868</td><td class="num">2.322.009,41</td><td class="num">2.234.164,74</td><td class="num"><b>87.938,41</b><span class="mini"><i style="width:0.29%"></i></span></td><td class="num">96,2%</td></tr></tbody></table></div></div></div>
+<div class="takeaway">A ação 2048 concentra 91,2% do total de RP pendentes, com US$ 30.464.424,67. Os valores pendentes excluem cancelamentos.</div>
+<footer><span>Portal da DF · LOA 2026 e restos a pagar acumulados até novembro · USD</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide projection " id="projecao-rp" aria-label="28 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>28 / 30</span></header>
+<div class="headline"><div class="eyebrow">Projeção para 31/12 · Base de 16/12/2026</div><h1>US$ 101,91 milhões em RP para 2027</h1></div>
+<div class="content"><div class="estimate">
+<div class="curve"><div class="trend-top"><b>Saldo em aberto · US$ milhões</b><span>Projeção</span></div><svg viewBox="0 0 620 276" role="img" aria-label="Saldo combinado em milhões de dólares. 30/09, 108,33. 31/10, 119,64. 30/11, 121,44. 16/12, 110,71. 31/12 (projeção), 101,91." xmlns="http://www.w3.org/2000/svg"><title>Saldo em aberto e projeção em milhões de dólares</title><desc>Saldo combinado em milhões de dólares. 30/09, 108,33. 31/10, 119,64. 30/11, 121,44. 16/12, 110,71. 31/12 (projeção), 101,91.</desc><rect x="479" y="17" width="110" height="215" rx="4" fill="#fcf5df"/><path d="M 43 228.0 H 589" stroke="#d8e1ec" stroke-width="1.4"/><text x="33" y="233.0" text-anchor="end" fill="#5b708a" font-size="15">90</text><path d="M 43 179.0 H 589" stroke="#d8e1ec" stroke-width="1.4"/><text x="33" y="184.0" text-anchor="end" fill="#5b708a" font-size="15">100</text><path d="M 43 130.0 H 589" stroke="#d8e1ec" stroke-width="1.4"/><text x="33" y="135.0" text-anchor="end" fill="#5b708a" font-size="15">110</text><path d="M 43 81.0 H 589" stroke="#d8e1ec" stroke-width="1.4"/><text x="33" y="86.0" text-anchor="end" fill="#5b708a" font-size="15">120</text><path d="M 43 32.0 H 589" stroke="#d8e1ec" stroke-width="1.4"/><text x="33" y="37.0" text-anchor="end" fill="#5b708a" font-size="15">130</text><polyline points="52.00,138.20 223.85,82.77 390.15,73.96 478.85,126.51" fill="none" stroke="#1b4c82" stroke-width="4.5" stroke-linejoin="round"/><path d="M 478.85 126.51 L 562.00 169.66" stroke="#a17720" stroke-width="4.5" stroke-dasharray="8 6" fill="none"/><circle cx="52.00" cy="138.20" r="6.5" stroke="white" stroke-width="2" fill="#163e70"/><text x="52.00" y="123.20" text-anchor="middle" font-weight="700" font-size="18" fill="#163e70">108,3</text><text x="52.00" y="257" text-anchor="middle" font-size="16" font-weight="500" fill="#163e70">30/09</text><circle cx="223.85" cy="82.77" r="6.5" stroke="white" stroke-width="2" fill="#163e70"/><text x="223.85" y="67.77" text-anchor="middle" font-weight="700" font-size="18" fill="#163e70">119,6</text><text x="223.85" y="257" text-anchor="middle" font-size="16" font-weight="500" fill="#163e70">31/10</text><circle cx="390.15" cy="73.96" r="6.5" stroke="white" stroke-width="2" fill="#163e70"/><text x="390.15" y="58.96" text-anchor="middle" font-weight="700" font-size="18" fill="#163e70">121,4</text><text x="390.15" y="257" text-anchor="middle" font-size="16" font-weight="500" fill="#163e70">30/11</text><circle cx="478.85" cy="126.51" r="6.5" stroke="white" stroke-width="2" fill="#163e70"/><text x="478.85" y="111.51" text-anchor="middle" font-weight="700" font-size="18" fill="#163e70">110,7</text><text x="478.85" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#163e70">16/12</text><circle cx="562.00" cy="169.66" r="6.5" stroke="white" stroke-width="2" fill="#855e10"/><text x="562.00" y="154.66" text-anchor="middle" font-weight="700" font-size="18" fill="#855e10">101,9</text><text x="562.00" y="257" text-anchor="middle" font-size="16" font-weight="700" fill="#855e10">31/12</text></svg></div>
+<div class="mix">
+<article><small>RP de exercícios anteriores</small><strong>US$ 32,04 milhões</strong><p>Em aberto em 16/12 <b>US$ 32.767.031,70</b></p></article>
+<article><small>Empenhos de 2026 a pagar</small><strong>US$ 69,87 milhões</strong><p>Em aberto em 16/12 <b>US$ 77.944.897,94</b></p></article>
+</div></div></div>
+<div class="takeaway">Dos US$ 110,71 milhões em aberto em 16/12, a tendência indica pagamentos de US$ 8,81 milhões até 31/12. Projeção pela média diária de 01/10 a 16/12, sem novos empenhos ou cancelamentos.</div>
+<footer><span>Base LOA e RP de 16/12/2026 · Valores arredondados <button id="calc" type="button">Memória de cálculo</button></span><span>PROJEÇÃO / 2026</span></footer>
+</section>
+<section class="slide  " id="slide-29" aria-label="29 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>29 / 30</span></header>
+<div class="headline"><div class="eyebrow">Encerramento</div><h1>Pontos para acompanhamento</h1></div>
+<div class="content"><ol class="actions"><li><b>Conciliação bancária</b><p>Conferir o débito da NS007659 e a contrapartida da devolução da LM Aerospace no SISCAB.</p></li><li><b>Empenhos e garantias</b><p>Revisar os quatro empenhos divergentes e confirmar a situação da garantia da Boeing Distribution com vencimento em 10/11.</p></li><li><b>Fechamento do exercício</b><p>Acompanhar a regularização da repatriação de US$ 1.544.168,47 e a diferença de US$ 68,83 entre as bases de RP.</p></li></ol></div>
+<div class="takeaway">O tempo médio de pagamento encerrou novembro em 5 dias, frente à média anual de 4 dias.</div>
+<footer><span>Divisão de Finanças · CABW</span><span>NOV / 2026</span></footer>
+</section>
+<section class="slide risk " id="pgr" aria-label="30 de 30">
+<header><span>CABW / DIVISÃO DE FINANÇAS</span><span>30 / 30</span></header>
+<div class="headline"><div class="eyebrow">PGR 2026 · R-CABW-039 · Mitigar</div><h1>Como a DF reduz erros de pagamento</h1></div>
+<div class="content"><p class="risk-name">Erro ou divergência de dados no processo de pagamento decorrente da redigitação em sistemas não integrados.</p>
+<div class="control">
+  <div class="review">
+    <h2>Conferência antes do pagamento</h2>
+    <p><b>1. O agente cruza os documentos.</b> Compara fatura, PO, faturamento do SISCAB, ordem de pagamento e transferência agendada.</p>
+    <p><b>2. A DF verifica o alerta.</b> A equipe confere beneficiário, conta de destino, moeda e valor. Uma divergência crítica exige correção e nova conferência antes da liberação.</p>
+    <p><b>3. A DF concilia a operação.</b> Após o pagamento, confronta os registros do banco, do SISCAB e do SIAFI.</p>
+  </div>
+  <div class="example">
+    <h2>Exemplo real de 15/12/2026</h2>
+    <dl><div><dt>Fatura, SISCAB e ordem</dt><dd>US$ 475,00</dd></div>
+    <div><dt>Agendamento inicial</dt><dd>US$ 3.003,00</dd></div>
+    <div class="flag"><dt>Excesso identificado</dt><dd>US$ 2.528,00</dd></div>
+    <div><dt>Agendamento corrigido</dt><dd>US$ 475,00</dd></div>
+    <div class="resolved"><dt>Diferença após a correção</dt><dd>US$ 0,00</dd></div></dl>
+  </div>
+</div></div>
+<div class="takeaway">O agente de IA apoia a conferência. A DF valida a correção e encaminha o processo ao ordenador de despesas para autorização.</div>
+<footer><span>PGR da CABW 2026 · Versão para aprovação · pp. 7, 13, 24 e 41</span><span>R-CABW-039</span></footer>
+</section></main>
+<dialog aria-labelledby="calc-title" id="math"><div class="memo-head"><h2 id="calc-title">Projeção de restos a pagar para 2027</h2><button id="close-math" type="button">Fechar</button></div>
+<p>O saldo combina os restos a pagar de exercícios anteriores que podem continuar em aberto e os empenhos de 2026 que podem chegar ao fim do ano sem pagamento. A inscrição e a manutenção dos saldos dependem do fechamento contábil.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Origem"><table class=""><thead><tr><th scope="col" class="">Origem</th><th scope="col" class="num">Em aberto em 16/12</th><th scope="col" class="num">Pagamentos projetados</th><th scope="col" class="num">Saldo em 31/12</th></tr></thead><tbody><tr><td class="">RP anteriores a 2026</td><td class="num">32.767.031,70</td><td class="num">726.806,77</td><td class="num">32.040.224,93</td></tr><tr><td class="">Empenhos de 2026</td><td class="num">77.944.897,94</td><td class="num">8.079.419,06</td><td class="num">69.865.478,88</td></tr><tr class="total"><td class="">Total em USD</td><td class="num">110.711.929,64</td><td class="num">8.806.225,83</td><td class="num">101.905.703,81</td></tr></tbody></table></div>
+<h3>Como estimamos os pagamentos dos 15 dias restantes</h3>
+<p>Para cada grupo, dividimos os pagamentos de 01/10 a 16/12 por 77 dias corridos e multiplicamos o resultado por 15 dias. O período inclui outubro e novembro completos para reduzir o peso de desembolsos isolados de dezembro.</p>
+<ul><li>RP anteriores a 2026. US$ 3.730.941,41 ÷ 77 × 15 = <b>US$ 726.806,77</b>.</li>
+<li>Exercício de 2026. US$ 41.474.351,15 ÷ 77 × 15 = <b>US$ 8.079.419,06</b>.</li></ul>
+<p>Em 16/12, o exercício tinha US$ 169.426.162,51 empenhados e US$ 91.481.264,57 pagos. O cenário mantém o empenho total constante e exclui US$ 11.932.704,19 de crédito ainda sem empenho. A rubrica de RP pendentes já considera os cancelamentos registrados.</p>
+<h3>Como o ritmo de dezembro pode alterar o saldo</h3>
+<ul><li><b>US$ 92.674.342,21</b> se os pagamentos mantiverem o ritmo de 01 a 16/12 nos dois grupos, sem novos empenhos ou cancelamentos.</li>
+<li><b>US$ 111.230.805,25</b> se o ritmo de pagamento do trimestre continuar e o valor empenhado também crescer à média líquida do trimestre, somando US$ 9.325.101,44 em novos compromissos líquidos.</li></ul>
+<h3>Série do portal em USD</h3><div class="scroll" tabindex="0" role="region" aria-label="Posição"><table class=""><thead><tr><th scope="col" class="">Posição</th><th scope="col" class="num">Empenhado em 2026</th><th scope="col" class="num">Pago em 2026¹</th><th scope="col" class="num">RP pagos</th><th scope="col" class="num">RP pendentes</th><th scope="col" class="num">Saldo combinado</th></tr></thead><tbody><tr><td class="">30/09</td><td class="num">121.557.308,47</td><td class="num">50.006.913,42</td><td class="num">60.628.009,56</td><td class="num">36.776.698,64</td><td class="num">108.327.093,69</td></tr><tr><td class="">31/10</td><td class="num">144.361.332,53</td><td class="num">60.298.274,09</td><td class="num">61.829.888,66</td><td class="num">35.575.170,10</td><td class="num">119.638.228,54</td></tr><tr><td class="">30/11</td><td class="num">160.911.039,19</td><td class="num">72.863.500,32</td><td class="num">63.736.621,96</td><td class="num">33.389.346,78</td><td class="num">121.436.885,65</td></tr><tr><td class="">16/12</td><td class="num">169.426.162,51</td><td class="num">91.481.264,57</td><td class="num">64.358.950,97</td><td class="num">32.767.031,70</td><td class="num">110.711.929,64</td></tr></tbody></table></div>
+<p>¹ Pagamento acumulado à conta do orçamento do exercício. Cada linha representa uma posição. A coluna de RP pagos reúne pagamentos acumulados de empenhos de anos anteriores. Para a projeção, utilizamos a mesma base orçamentária em todos os períodos.</p>
+<p>Fonte dos valores · Portal da DF, LOA 2026 e restos a pagar, atualização de 16/12/2026. O quadro usa a posição orçamentária de dezembro e não altera os demonstrativos de novembro. Referência para o conceito de RP · <a href="https://www.planalto.gov.br/ccivil_03/leis/l4320compilado.htm#art36" target="_blank" rel="noopener noreferrer">Lei nº 4.320/1964, art. 36</a>.</p>
+</dialog>
+<nav id="toolbar" aria-label="Controles da apresentação">
+ <a href="./novembro-2026.html">Painel</a>
+ <button id="prev" aria-label="Slide anterior">◀ Anterior</button>
+ <span id="counter" aria-live="polite"></span>
+ <button id="next" aria-label="Próximo slide">Próximo ▶</button>
+ <button id="full">Tela cheia</button>
+ <button id="pdf">Salvar PDF</button>
+</nav>
+<script>
+const slides=Array.from(document.querySelectorAll('.slide'));
+const el=id=>document.getElementById(id);
+let pos=0;
+function show(index){
+  pos=Math.max(0,Math.min(slides.length-1,index));
+  slides.forEach((s,i)=>s.classList.toggle('active',i===pos));
+  el('counter').textContent=(pos+1)+' / '+slides.length;
+  el('prev').disabled=pos===0;
+  el('next').disabled=pos===slides.length-1;
+  window.scrollTo(0,0);
+}
+function move(n){show(pos+n)}
+el('prev').onclick=()=>move(-1);
+el('next').onclick=()=>move(1);
+el('pdf').onclick=()=>window.print();
+if(!document.fullscreenEnabled) el('full').hidden=true;
+el('full').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+};
+document.addEventListener('fullscreenchange',()=>el('full').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia');
+document.addEventListener('keydown',e=>{
+  if(el('math').open || e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key===' ' && e.target.matches('button,a'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();move(1)}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();move(-1)}
+  if(e.key==='Home'){e.preventDefault();show(0)}
+  if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+});
+let touch;
+el('deck').addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
+el('deck').addEventListener('touchend',e=>{
+  if(!touch || e.target.closest('.scroll'))return;
+  const x=e.changedTouches[0].clientX-touch.clientX;
+  const y=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(x)>65 && Math.abs(x)>2*Math.abs(y))move(x<0?1:-1);
+  touch=null;
+},{passive:true});
+el('calc').onclick=()=>el('math').showModal();
+el('close-math').onclick=()=>el('math').close();
+function route(){show(Math.max(0,slides.findIndex(s=>s.id===location.hash.slice(1))))}
+window.addEventListener('hashchange',route);
+route();
+</script></body></html>

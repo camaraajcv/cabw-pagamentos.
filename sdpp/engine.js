@@ -36,12 +36,13 @@ function table(text,cols,label){
 }
 const PASSIVO_SPSFA=new Set(['168870','249586','137835','269163']);
 const PASSIVO_BENEFICIOS=new Set(['214543','214544','260069','260071']);
-const PASSIVO_INDENIZACOES=new Set(['168871','168869']);
+// Regras de passivo anterior da folha — atualização de 22/12/2026.
 function contaPassivo(ptres,ndd){
  if(PASSIVO_SPSFA.has(ptres))return '211110101';
- if(PASSIVO_BENEFICIOS.has(ptres)&&ndd==='33909208')return '211310100';
- if(PASSIVO_INDENIZACOES.has(ptres)&&ndd==='31909294')return '218910100';
- return '211110101';
+ if(PASSIVO_BENEFICIOS.has(ptres))return ndd==='33909208'?'211310100':null;
+ if(ptres==='168869'&&ndd==='31909294')return '218910100';
+ if(ndd.startsWith('319092')||ndd.startsWith('339092'))return '211110101';
+ return null;
 }
 const CC_ESPECIAL=new Set(['33900802','33900804','33909208','33909233']);
 const ccFor=(ndd,standard)=>CC_ESPECIAL.has(digits(ndd))?'992300':standard;
@@ -58,7 +59,7 @@ function ne(input){
  const groups=new Map();
  for(const r of rows){
   r.account=contaPassivo(r.ptres,r.ndd);
-  code(r.account,9,'Conta do passivo anterior');
+  if(r.account!==null)code(r.account,9,'Conta do passivo anterior');
   const key=JSON.stringify([r.esfera,r.ptres,r.nd,r.fonte,r.ugr,r.pi,r.account]);
   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
  }

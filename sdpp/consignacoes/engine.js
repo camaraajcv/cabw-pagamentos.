@@ -79,7 +79,42 @@ function parsePdfLines(pages) {
   const reCnpj=/^\s*(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\s+(.+?)\s+([\d.]+)\s+([\d.]+,\d{2})\s*$/;
   const reRub=/^\s*(\d{5})\s+(.+?)\s+([\d.]+)\s+([\d.]+,\d{2})\s*$/;
   const reBank=/^\s*(\d{3})\/([A-Z0-9]+)\/([A-Z0-9]+)\s*(.*?)\s+([\d.]+,\d{2})\s*$/;
-  const reStart=/^\s*\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}(?=\s)/;
+  const reStart=/^\s*\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}(?=\s|$)/;
+  const reSource=/L\.[A-Z0-9]+\.[A-Z0-9]+\s*-\s*CONSULTA CONSIGNACAO/i;
+  const reTotal=/VALOR\s+L[IÍ]QUIDO[.\s]*:\s*[\d.]+,\d{2}/i;
+  const reSeparator=/^\s*[.\-–—]+\s*$/;
+  const reSerpro=/^\s*(?:[A-Z]{2}\s+)?([\d.]+,\d{2})\s*$/i;
+  const isPageHeader=line=>/^\s*(?:\.?\s*SIAPE\s*-\s*SISTEMA|L\.[A-Z0-9]+\.[A-Z0-9]+\s*-\s*CONSULTA CONSIGNACAO|[ÓO]RG[AÃ]O\s*(?:SOLIC\.)?\s*:|M[EÊ]S\/ANO\s+SOLIC\.|CNPJ\/CPF\s+CONSIGNATARIA|C[ÓO]DIGO\s+RUBRICA|UF\s+DA\s+CONSIGNATARIA|BANCO\/AGENCIA\/C\.CORRENTE)/i.test(line);
+  // PDF.js pode dividir linhas quando o arquivo muda de fonte ou de layout.
+  // Reconstrua cada campo somente a partir de fragmentos consecutivos, sem
+  // saltar valores, apropriar uma linha de outro CNPJ ou alterar dígitos.
+  function readWrappedRecord(parts) {
+    const patterns=[reCnpj,reRub,reSerpro,reBank];
+    const boundary=(line,index)=>reStart.test(line)||reSource.test(line)||reTotal.test(line)||isPageHeader(line)||
+      (index===0&&/^\s*\d{5}\s+[A-ZÀ-Ü]/i.test(line))||
+      (index<3&&/^\s*\d{3}\s*\//.test(line));
+    const results=[];
+    function visit(index,start,matches) {
+      if(index===patterns.length) {if(start===parts.length)results.push(matches);return;}
+      if(start>=parts.length)return;
+      let value="";
+      for(let end=start;end<parts.length&&end<start+4;end++) {
+        if(end>start&&boundary(parts[end],index))break;
+        value+=(end===start?"":" ")+parts[end].trim();
+        const normalized=index===3?value.replace(/\s*\/\s*/g,"/"):value;
+        const match=normalized.match(patterns[index]);
+        // Uma segunda quantia nunca pode ser absorvida como parte de nome,
+        // descrição de rubrica ou praça bancária.
+        const label=match&&(index===0||index===1?match[2]:index===3?match[4]:"");
+        if(match&&!/\d[\d.]*,\d{2}/.test(label))visit(index+1,end+1,[...matches,match]);
+      }
+    }
+    visit(0,0,[]);
+    // Aceite apenas uma interpretação dos dados. Não escolha arbitrariamente
+    // entre partições que produzam valores ou dados bancários diferentes.
+    const unique=new Map(results.map(result=>[JSON.stringify(result.map(m=>m.slice(1))),result]));
+    return unique.size===1?[...unique.values()][0]:null;
+  }
   let total=null,reference="",paymentMonth="",rows=[],reportType=null,activeAuxiliaryIndex=null;
   const auxiliaryTotals=[];
   for(let pi=0;pi<pages.length;pi++) {
@@ -111,11 +146,45 @@ function parsePdfLines(pages) {
     }
     for(let i=0;i<lines.length;i++) {
       if(!reStart.test(lines[i])) continue;
-      const h=lines[i].match(reCnpj);
-      const r=lines[i+1]?.match(reRub);
-      const ser=lines[i+2]?.match(/([\d.]+,\d{2})\s*$/);
-      const bank=lines[i+3]?.match(reBank);
-      if(!(h&&r&&ser&&bank))throw new Error(`Página ${pi+1}: lançamento com CNPJ ${lines[i].trim().slice(0,18)} não pôde ser interpretado. Revise o formato do PDF.`);
+      let h=lines[i].match(reCnpj);
+      let r=lines[i+1]?.match(reRub);
+      let ser=lines[i+2]?.match(reSerpro);
+      let bank=lines[i+3]?.match(reBank);
+      if(!(h&&r&&ser&&bank)) {
+        const parts=[];
+        let atEnd=true;
+        for(let j=i;j<lines.length;j++) {
+          if(j>i&&(reStart.test(lines[j])||reSource.test(lines[j])||reTotal.test(lines[j])||isPageHeader(lines[j]))){atEnd=false;break;}
+          if(!reSeparator.test(lines[j]))parts.push(lines[j]);
+          if(parts.length>16){atEnd=false;break;}
+        }
+        let recovered=readWrappedRecord(parts);
+        // Um lançamento pode terminar na próxima página física, mas não se
+        // pode atravessar o começo de um demonstrativo ou seu subtotal.
+        if(!recovered&&atEnd&&pi+1<pages.length) {
+          const next=pages[pi+1].map(l=>String(l).normalize("NFC")).filter(l=>l.trim());
+          const id=lines.find(l=>reSource.test(l))?.match(reSource)?.[0].toUpperCase();
+          const nextId=next.find(l=>reSource.test(l))?.match(reSource)?.[0].toUpperCase();
+          const printedPage=lines.join("\n").match(/P[AÁ]GINA:\s*(\d+)/i);
+          const printedNext=next.join("\n").match(/P[AÁ]GINA:\s*(\d+)/i);
+          if((!nextId||(id&&nextId===id))&&!next.some(l=>reTotal.test(l))&&
+             (!printedPage||!printedNext||Number(printedNext[1])===Number(printedPage[1])+1)) {
+            const continuation=[];
+            for(const line of next) {
+              if(reStart.test(line))break;
+              if(!isPageHeader(line)&&!reSeparator.test(line))continuation.push(line);
+              if(continuation.length>12)break;
+            }
+            if(continuation.length&&parts.length+continuation.length<=16)
+              recovered=readWrappedRecord([...parts,...continuation]);
+          }
+        }
+        if(!recovered) {
+          const fieldsMissing=[!h&&"identificação",!r&&"rubrica",!ser&&"SERPRO",!bank&&"dados bancários"].filter(Boolean).join(", ");
+          throw new Error(`Página ${pi+1}: lançamento com CNPJ ${lines[i].trim().slice(0,18)} não pôde ser interpretado (${fieldsMissing}). Revise o formato do PDF; nenhum XML foi gerado.`);
+        }
+        [h,r,ser,bank]=recovered;
+      }
       const [,,empresa,qtdServ,bruto]=h;
       const [ ,rubrica,tipo,qtdLinha,valorLinha]=r;
       const [ ,bco,agenciaOrig,conta,,liquido]=bank;

@@ -183,4 +183,53 @@ const invalidRepeatedPr=repeatedPrPages.map(lines=>[...lines]);
 invalidRepeatedPr[4][1]="VALOR LIQUIDO...........: 30,01";
 assert.throws(()=>parsePdfLines(invalidRepeatedPr),/Subtotal do demonstrativo PR na página 5 não confere/);
 
-console.log("OK: leitura SIAPE, totais, exclusões, bancos, XML DH001/DH002 e validações.");
+// Layouts quebrados em exportações PDF: continuamos exigindo os quatro
+// campos, sem inferir valores, pular lançamentos ou alterar contas bancárias.
+const wrapped=[[
+  "L.XYZ.ZO - CONSULTA CONSIGNACAO MENSAL", "VALOR LIQUIDO...........: 40,47",
+  "12.345.678/0001-90", "CONSIGNATARIA DE TESTE", "1 44,00",
+  "34140 CONTRIB ASSOCIATIVA", "- TESTE 1 3,53", ".",
+  "DF", "3,53", "001 /", "012345 / 0000000000012", "BRASILIA 40,47"
+]];
+const wrappedResult=parsePdfLines(wrapped);
+assert.equal(wrappedResult.rows.length,1);
+assert.equal(wrappedResult.rows[0].cnpj,"12345678000190");
+assert.equal(wrappedResult.rows[0].empresa,"CONSIGNATARIA DE TESTE");
+assert.equal(wrappedResult.rows[0].rubrica,"34140");
+assert.equal(wrappedResult.rows[0].serpro,353);
+assert.equal(wrappedResult.rows[0].conta,"0000000000012");
+assert.equal(wrappedResult.total,4047);
+assert.equal(generateXml(wrappedResult,fields).quantidade,1);
+const separated=[[
+  "VALOR LIQUIDO...........: 40,47",
+  ...syntheticEntry("90","44,00","40,47").flatMap((line,index)=>index===1?[line,"---"]:[line])
+]];
+assert.equal(parsePdfLines(separated).total,4047);
+// Continuidade na página seguinte, mesmo com cabeçalho repetido.
+const continued=[[
+  "SIAPE - SISTEMA PAGINA: 20", "L.XYZ.ZO - CONSULTA CONSIGNACAO MENSAL",
+  "VALOR LIQUIDO...........: 80,94",
+  ...syntheticEntry("90","44,00","40,47").slice(0,2)
+],[
+  "SIAPE - SISTEMA PAGINA: 21", "L.XYZ.ZO - CONSULTA CONSIGNACAO MENSAL",
+  "ORGAO SOLIC.: 00000 - TESTE", "CNPJ/CPF CONSIGNATARIA NOME CONSIGNATARIA",
+  "CODIGO RUBRICA NOME RUBRICA", "UF DA CONSIGNATARIA VALOR SERPRO",
+  "BANCO/AGENCIA/C.CORRENTE PRACA PAGAMENTO VALOR LIQUIDO", "---",
+  ...syntheticEntry("90","44,00","40,47").slice(2), ".",
+  ...syntheticEntry("91","44,00","40,47")
+]];
+assert.equal(parsePdfLines(continued).rows.length,2);
+assert.equal(parsePdfLines(continued).rows[0].pagina,1);
+assert.equal(parsePdfLines(continued).total,8094);
+const wrongSection=continued.map(p=>[...p]);
+wrongSection[1][1]="L.XYZ.PR - CONSULTA CONSIGNACAO MENSAL";
+assert.throws(()=>parsePdfLines(wrongSection),/não pôde ser interpretado/);
+const wrongPage=continued.map(p=>[...p]);wrongPage[1][0]="SIAPE - SISTEMA PAGINA: 1";
+assert.throws(()=>parsePdfLines(wrongPage),/não pôde ser interpretado/);
+const wrongSum=wrapped.map(p=>p.map(l=>l.replace("40,47","40,48")));
+assert.throws(()=>parsePdfLines(wrongSum),/valor líquido não confere/);
+const missing=continued.map(p=>[...p]);missing[1].splice(8,1);
+assert.throws(()=>parsePdfLines(missing),/não pôde ser interpretado/);
+assert.throws(()=>parsePdfLines([[...wrapped[0],"100,00"]]),/não pôde ser interpretado/);
+
+console.log("OK: leitura SIAPE, totais, exclusões, bancos, XML DH001/DH002 e validações, inclusive linhas quebradas e continuação de página.");
